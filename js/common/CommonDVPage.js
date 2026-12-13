@@ -24,8 +24,17 @@ let CommonDVPage = function (options) {
 		}
 	};
 
+	let displayCheckbox = function () {
+		// If hidden, display DV checkbox and inputs:
+		if (options.$chkUseDv && options.$chkUseDv.length && options.$chkUseDv.prop("disabled")) {
+			options.$chkUseDv.prop("disabled", false)
+			options.$chkUseDv.closest(".checkbox").show();
+		}
+	}
+
 	// Init
 	return Promise.resolve().then(() => {
+		displayCheckbox();
 		checkCheckbox();
 		bindEvents();
 	}).then(() => {
